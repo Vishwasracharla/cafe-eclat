@@ -20,7 +20,9 @@
       const el = id === '#top' ? 0 : document.querySelector(id);
       if (el === null) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: -76, duration: 1.4 });
+      if (navm && navm.open) navm.open = false;
+      lenis.start();
+      lenis.scrollTo(el, { offset: -76, duration: 1.4, force: true });
     }));
     const navm = document.getElementById('navm');
     if (navm) navm.addEventListener('toggle', () => (navm.open ? lenis.stop() : lenis.start()));
